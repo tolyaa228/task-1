@@ -1,4 +1,7 @@
 package com.example.demo.dto;
 
-public class CreateBatchRequest {
-}
+public record CreateBatchRequest(
+        String productName,
+        int quantity,
+        Long ttlSeconds
+) {}

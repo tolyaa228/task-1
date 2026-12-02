@@ -14,7 +14,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorResponse handleNotFoundException(NotFoundException e) {
-        return new ErrorResponse (
+        return new ErrorResponse(
                 HttpStatus.NOT_FOUND.value(),
                 e.getMessage(),
                 LocalDateTime.now()
@@ -26,6 +26,16 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleConflictException(ConflictException ex) {
         return new ErrorResponse(
                 HttpStatus.CONFLICT.value(),
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleIllegalArgumentException(IllegalArgumentException ex) {
+        return new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
                 ex.getMessage(),
                 LocalDateTime.now()
         );

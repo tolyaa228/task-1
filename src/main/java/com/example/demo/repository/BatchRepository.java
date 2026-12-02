@@ -1,11 +1,14 @@
 package com.example.demo.repository;
 
-
 import com.example.demo.model.Batch;
+
+import java.util.Collection;
 
 public interface BatchRepository {
 
-    public Batch findById(Long id);
+    Batch save(Batch batch);
 
-    public void addBatch(Long id, Batch batch);
+    Batch findById(Long id);
+
+    Collection<Batch> findAll();
 }

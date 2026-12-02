@@ -7,9 +7,23 @@ public class Batch {
     private Long id;
     private String productName;
     private int quantity;
+    private int expiredQuantity;
     private Instant receivedAt;
     private Instant expireAt;
     private BatchStatus status;
+
+    public Batch() {
+    }
+
+    public Batch(Long id, String productName, int quantity, Instant receivedAt, BatchStatus status, Instant expireAt) {
+        this.id = id;
+        this.productName = productName;
+        this.quantity = quantity;
+        this.expiredQuantity = 0;
+        this.receivedAt = receivedAt;
+        this.status = status;
+        this.expireAt = expireAt;
+    }
 
     public Long getId() {
         return id;
@@ -35,17 +49,16 @@ public class Batch {
         this.quantity = quantity;
     }
 
-    public Instant getReceivedAt() {
-        return receivedAt;
+    public int getExpiredQuantity() {
+        return expiredQuantity;
     }
 
-    public Batch(Long id, String productName, int quantity, Instant receivedAt, BatchStatus status, Instant expireAt) {
-        this.id = id;
-        this.productName = productName;
-        this.quantity = quantity;
-        this.receivedAt = receivedAt;
-        this.status = status;
-        this.expireAt = expireAt;
+    public void setExpiredQuantity(int expiredQuantity) {
+        this.expiredQuantity = expiredQuantity;
+    }
+
+    public Instant getReceivedAt() {
+        return receivedAt;
     }
 
     public void setReceivedAt(Instant receivedAt) {
